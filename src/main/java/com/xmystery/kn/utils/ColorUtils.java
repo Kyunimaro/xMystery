@@ -13,8 +13,8 @@ import java.util.List;
  * Both MiniMessage (e.g. {@code <red>Hi}, {@code <gradient:#ff0000:#0000ff>...</gradient>})
  * and legacy section / ampersand codes (e.g. {@code &cHi}, {@code §cHi}) are supported.
  *
- * Internally we first translate legacy & codes into proper section codes via
- * {@link LegacyComponentSerializer}, then parse the result with {@link MiniMessage}.
+ * The parser first attempts MiniMessage parsing directly, and only falls back to legacy
+ * ampersand conversion if needed.
  */
 public final class ColorUtils {
 
@@ -27,7 +27,12 @@ public final class ColorUtils {
     }
 
     /**
-     * Parse a string that may mix MiniMessage tags and legacy {@code &} codes.
+     * Parse a string that may contain MiniMessage tags and/or legacy {@code &} codes.
+     *
+     * Strategy:
+     * 1. Try parsing as MiniMessage first (handles gradients, colors, decorations, etc.)
+     * 2. If that fails or input only has legacy codes, convert & codes to § and try again
+     * 3. If all else fails, return empty component
      *
      * @param input raw string from a config file
      * @return Adventure component, never null (empty if input is null)
@@ -36,15 +41,28 @@ public final class ColorUtils {
         if (input == null || input.isEmpty()) {
             return Component.empty();
         }
-        // 1) translate &x codes into a Component first
-        Component legacyParsed = LEGACY_AMP.deserialize(input);
-        // 2) re-serialize as MiniMessage and re-parse so MiniMessage tags work too
-        String mmReady = MiniMessage.miniMessage().serialize(legacyParsed);
+
+        // Try 1: Direct MiniMessage parsing (handles <gradient>, <color>, etc.)
         try {
-            return MM.deserialize(mmReady);
-        } catch (Exception e) {
-            // Fall back to the legacy-only parse if MiniMessage chokes
-            return legacyParsed;
+            return MM.deserialize(input);
+        } catch (Exception e1) {
+            // MiniMessage parsing failed, try legacy format
+        }
+
+        // Try 2: Convert legacy & codes to § and parse
+        try {
+            Component legacyParsed = LEGACY_AMP.deserialize(input);
+            // Re-serialize to apply legacy colors, then try MiniMessage once more
+            String serialized = LEGACY_AMP.serialize(legacyParsed);
+            try {
+                return MM.deserialize(serialized);
+            } catch (Exception e2) {
+                // If MiniMessage fails after legacy conversion, return legacy parse
+                return legacyParsed;
+            }
+        } catch (Exception e3) {
+            // Legacy parsing also failed
+            return Component.empty();
         }
     }
 
