@@ -1,0 +1,46 @@
+name: xMystery
+main: com.xmystery.kn.xMystery
+version: 1.0.0
+api-version: '1.21'
+authors: [ Kyunimaro ]
+description: Magic plugin with mana, magic books and arcane altar.
+
+depend:
+  - ProtocolLib
+softdepend:
+  - PlaceholderAPI
+  - ItemsAdder
+  - WorldGuard
+  - Lands
+
+commands:
+  xmystery:
+    description: Comando principale di xMystery.
+    aliases: [ xm, mystery ]
+    usage: /xmystery help
+
+permissions:
+  xmystery.admin:
+    description: Accesso completo a tutti i comandi xMystery.
+    default: op
+    children:
+      xmystery.command.reload: true
+      xmystery.command.give: true
+      xmystery.command.reset: true
+      xmystery.command.list: true
+      xmystery.command.altar: true
+  xmystery.command.reload:
+    description: /xmystery reload
+    default: op
+  xmystery.command.give:
+    description: /xmystery give
+    default: op
+  xmystery.command.reset:
+    description: /xmystery reset
+    default: op
+  xmystery.command.list:
+    description: /xmystery list
+    default: true
+  xmystery.command.altar:
+    description: /xmystery altar
+    default: true

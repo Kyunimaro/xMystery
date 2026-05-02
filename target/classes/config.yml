@@ -1,0 +1,142 @@
+# ================================================================
+# xMystery — config.yml
+# ================================================================
+# Color format supported:
+#   MiniMessage  →  <red>, <#RRGGBB>, <gradient:...>, etc.
+#   Legacy codes →  &1, &2, ... &r
+#
+# ItemsAdder namespaces are supported wherever "item:" is used.
+# PlaceholderAPI placeholders:
+#   %xmystery_mana%       Current player mana
+#   %xmystery_max_mana%   Maximum player mana
+# ================================================================
+
+# ----------------------------------------------------------------
+#  Database
+# ----------------------------------------------------------------
+database:
+  # Set to true to use an external database instead of SQLite.
+  enabled: false
+  # Options: sqlite | mysql | mariadb
+  type: sqlite
+
+  # ── Auto-Save Settings ──────────────────────────────────────
+  # Interval in seconds for automatically saving data
+  # (current mana, stats) from the game to the database.
+  # Recommended: 300 (5 minutes) to reduce I/O load.
+  # Saves data when a player quits or the plugin is disabled.
+  auto-save-interval: 300
+  sqlite:
+    # Stored inside the plugin data folder.
+    file: "xmystery.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "xMystery"
+    username: "root"
+    # Recommended: move the password to a secrets file or env variable.
+    # Leave empty and set the env var XMYSTERY_DB_PASSWORD instead.
+    password: ""
+    pool:
+      # HikariCP tuning — adjust based on your server load.
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000 # ms
+      idle-timeout: 600000 # ms
+      max-lifetime: 1800000 # ms
+
+# ----------------------------------------------------------------
+#  Magic Wand
+# ----------------------------------------------------------------
+# Behavior Notes:
+#   • When the player dies, the wand is NOT dropped;
+#     it is returned to its default slot upon respawn.
+#   • If the beam hits a block or an entity, the spell explodes at the
+#     point of impact instead of traveling the full range.
+#   • When the stick is locked, it can be moved around in the inventory
+#     but cannot be dropped, inserted into other items, etc.
+#   • When the spell is cast, it shouldn't go too fast.
+#   • No damage is dealt within regions protected by WorldGuard
+#     or Lands (city areas/concessions) where PvP is disabled.
+#   • Check only at the final point of the explosion to see if
+#     it can deal damage in the regions/lands
+# ----------------------------------------------------------------
+
+wand:
+  # ItemsAdder namespace:id  OR  a vanilla Minecraft material name.
+  item: "custom:starter_wand"
+  # Display name (MiniMessage or legacy codes).
+  name: "<b><gradient:#412355:#98819E>✦ Bastone del Mago</gradient></b>"
+  # Lore lines — placeholders filled at runtime.
+  lore:
+    - "&8 | &7ᴜɴ ʀᴀᴍᴏ ꜰʟᴇѕѕɪʙɪʟᴇ ʀᴇᴄᴜᴘᴇʀᴀᴛᴏ ᴅᴀɪ ʀᴇѕᴛɪ ᴅᴇʟ ɢɪᴀʀᴅɪɴᴏ ᴘʀɪᴍᴏʀᴅɪᴀʟᴇ."
+    - "&8 | &7ɴᴏɴᴏѕᴛᴀɴᴛᴇ ѕɪᴀ ѕᴛᴀᴛᴏ ѕᴛᴀᴄᴄᴀᴛᴏ ᴅᴀʟ <#a78f79>ᴇᴛʀᴏɴᴄᴏ &7ѕᴇᴄᴏʟɪ ꜰᴀ, ᴘɪᴄᴄᴏʟᴇ ꜰᴏɢʟɪᴇ"
+    - "&8 | <#a78f79>ᴅ'ᴏʀᴏ &7ᴄᴏɴᴛɪɴᴜᴀɴᴏ ᴀ ѕʙᴏᴄᴄɪᴀʀᴇ ᴇ ᴀᴘᴘᴀѕѕɪʀᴇ ѕᴜʟʟᴀ ѕᴜᴀ ѕᴜᴘᴇʀꜰɪᴄɪᴇ"
+    - "&8 | &7ɪɴ ᴘᴏᴄʜɪ ѕᴇᴄᴏɴᴅɪ. ᴇᴍᴀɴᴀ ᴜɴ ᴘʀᴏꜰᴜᴍᴏ ᴅɪ ᴘɪᴏɢɢɪᴀ ᴇ ᴛᴇʀʀᴀ ѕᴍᴏѕѕᴀ;"
+    - "&8 | &7ʟᴀ ɴᴀᴛᴜʀᴀ ѕᴛᴇѕѕᴀ ʀɪѕᴘᴏɴᴅᴇ ᴀʟ ѕᴜᴏ ᴘᴀѕѕᴀɢɢɪᴏ."
+    - ""
+    - "<b><gradient:#412355:#98819E>✦ Strength</gradient></b> &f𓀜"
+    - "&8 | <#a78f79>🗡 &7ᴀᴛᴛᴀᴄᴋ ᴅᴀᴍᴀɢᴇ: &8(&c+{book_damage}&8)"
+    - "&8 | <#a78f79>☄ &7ᴀᴛᴛᴀᴄᴋ ᴅɪѕᴛᴀɴᴄᴇ: &8(&f+{ray_distance}&8)"
+    - "&8 | <#a78f79>☄ &7ᴀᴛᴛᴀᴄᴋ ᴇxᴘʟᴏѕɪᴏɴ: &8(&f+{explosion_radius}&8)"
+    - ""
+    - "<b><gradient:#412355:#98819E>✦ Mana</gradient></b> &f𓀋"
+    - "&8 | <#a78f79>⚗ &7ᴍᴀɢɪᴀ: <white>{book_name}"
+    - "&8 | <#a78f79>⚗ &7ᴄᴏѕᴛᴏ ᴍᴀɴᴀ: <white>{book_cost}"
+    - "&8 | <#a78f79>⌛ &7ᴄᴏᴏʟᴅᴏᴡɴ: <white>{book_cooldown}s"
+    - ""
+
+  # Prevent players from moving the wand in their inventory.
+  locked: false
+  # unbreaking
+  unbreaking: true
+  # Inventory slot (0-8 = hotbar).
+  default-slot: 0
+  # Prevent the wand from being dropped on the ground.
+  drop-on-death: false
+
+  # ── Projectile parameters ──────────────────────────────────────
+  # Trigger type: RIGHT_CLICK | LEFT_CLICK | RIGHT_CLICK_AIR | ALL
+  click-type: RIGHT_CLICK
+
+# ----------------------------------------------------------------
+# Mana
+# ----------------------------------------------------------------
+# Bar example:  [𓀌𓀌𓀌𓀌𓀌𓀌𓀌𓀌𓀌𓀌]
+# ----------------------------------------------------------------
+mana:
+  max: 20
+  # Seconds between each regeneration tick. 3 = 3seconds
+  # Use a global task called "Bukkit.getOnlinePlayers()"
+  regen-interval: 3
+  # Amount of mana restored per tick.
+  regen-amount: 1
+  # Character used to fill the mana bar.
+  bar-char: "𓀌"
+  # Total length of the mana bar (number of characters shown).
+  bar-length: 10
+  # ── Action bar ──────────────────────────────────────────────────
+  actionbar:
+    enabled: true
+    # Supports PlaceholderAPI and MiniMessage.
+    text: "<aqua>Mana: <reset>%xmystery_mana_bar% <gray>%xmystery_mana%&8|%xmystery_max_mana%"
+
+# ----------------------------------------------------------------
+# Settings for the Arcane Altar GUI.
+# ----------------------------------------------------------------
+altar:
+  # Title shown in the inventory GUI.
+  title: "<dark_gray>✦ Altare Arcano ✦"
+  # GUI size — must be a multiple of 9 (9 | 18 | 27 | 36 | 45 | 54).
+  size: 27
+  # Slot index (0-based) where the player places their magic book.
+  magic-slot: 13
+  # ── Decoration ────────────────────────────────────────────────
+  # Fills all non-functional slots with this item as a border/filler.
+  decoration:
+    # Vanilla material or ItemsAdder namespace:id.
+    material: BLACK_STAINED_GLASS_PANE
+    # Display name — " " renders as an invisible name (no "Air" tooltip).
+    name: " "
+    # Slot da riempire con la decorazione (tutti tranne il magic-slot).
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]

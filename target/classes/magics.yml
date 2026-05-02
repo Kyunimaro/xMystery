@@ -1,0 +1,94 @@
+# ================================================================
+# xMystery — magics.yml
+# ================================================================
+# Define every magic book available in the plugin.
+#
+# Color format supported:
+#   MiniMessage  →  <red>, <#RRGGBB>, <gradient:...>, etc.
+#   Legacy codes →  &1, &2, ... &r
+#
+# Each key under "magics:" is an internal ID used by the plugin.
+# It must be unique, lowercase, and contain no spaces.
+# ================================================================
+
+magics:
+  # ── Scintilla ──────────────────────────────────────────────────
+  scintilla:
+    # ItemsAdder namespace:id  OR  vanilla material.
+    item: "icon:woods1"
+    # Permission required to equip this book in the Altar.
+    # Remove or set to "" to make it available to everyone.
+    permission: xmystery.book.scintilla
+    # Display name.
+    name: "<red>Scintilla"
+    # Lore lines shown on the item.
+    lore:
+      - "<gray>L'arte di evocare calore dal nulla."
+      - "<gray>È la sezione più gentile,"
+      - "<gray>usata per illuminare e riscaldare."
+      - ""
+      - "<dark_gray><bold>Strength"
+      - "&8 | <white>🗡 Attack Damage: <white>(+{book_damage})"
+      - "&8 | <white>☄ Attack Radius: <white>(+{ray_distance})"
+      - "&8 | <white>☄ Attack Radius: <white>(+{explosion_radius})"
+      - ""
+      - "&8 | <white>⚗ Costo Mana: <white>{book_cost}"
+      - "&8 | <white>⌛ Cooldown: <white>{book_cooldown}s"
+      - ""
+
+    # Particle shown along the ray and at the explosion circle.
+    # Uses Bukkit Particle enum names.
+    # Particle list (Paper 1.21):
+    # https://jd.papermc.io/paper/1.21/org/bukkit/Particle.html
+    particle: FLAME
+    # Damage caused by the explosion. 1 = 1hp
+    attack-damage: 1.0
+    # Maximum travel distance of the ray (blocks).
+    ray-distance: 15
+    # Radius of the explosion circle at the impact point (blocks).
+    explosion-radius: 4
+
+    # ── Mana Settings ──────────────────────────────────────────
+    settings:
+      # Mana consumed per cast.
+      mana-cost: 2
+      # Seconds before the player can cast again (per-player cooldown).
+      cooldown: 5
+
+    # ── Sounds Settings ────────────────────────────────────────
+    # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html
+    # Only the player who casts the spell can hear the sounds. "player.playSound()"
+    sounds:
+      cast: BLOCK_RESPAWN_ANCHOR_DEPLETE
+
+    # ── Combat ─────────────────────────────────────────────────
+    # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html
+    # Effects that occur once someone is caught in the explosion.
+    effects:
+      - type: SLOWNESS
+        duration: 4
+        amplifier: 2
+
+  # ── Add more magics below using the same structure ─────────────
+  #
+  #exemple2:
+  #  item: "icon:woods1"
+  #  permission: "xmystery.book.exemple2"
+  #  name: "<red>exemple2"
+  #  lore:
+  #    - "<gray>L'arte di evocare calore dal nulla."
+  #    - ""
+  #    - "&8 | <gray> Attack Damage: <white>(+{book_damage})"
+  #  particle: HAPPY_VILLAGER
+  #  attack-damage: 4.0
+  #  ray-distance: 12
+  #  explosion-radius: 2
+  #  settings:
+  #    mana-cost: 2
+  #    cooldown: 5
+  #  sounds:
+  #    cast: BLOCK_GRASS_BREAK
+  #  effects:
+  #    - type: NAUSEA
+  #      duration: 10
+  #      amplifier: 1

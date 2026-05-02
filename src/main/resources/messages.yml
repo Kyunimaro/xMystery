@@ -1,0 +1,50 @@
+# ================================================================
+# xMystery — messages.yml
+# ================================================================
+# All player-facing messages.
+# Supporta PlaceholderAPI.
+#
+# Color format supported:
+#   MiniMessage  →  <red>, <#RRGGBB>, <gradient:...>, etc.
+#   Legacy codes →  &1, &2, ... &r
+#
+# Available global placeholders (PlaceholderAPI):
+#   %xmystery_mana% - Current player mana
+#   %xmystery_max_mana% - Maximum player mana
+#   %xmystery_mana_bar% - Bar
+# ================================================================
+
+messages:
+
+  # ── /xmystery help ────────────────────────────────────────────
+  help:
+    - ""
+    - "&8[<gradient:#412355:#98819E>✦ xMystery</gradient>&8] - &7Comandi disponibili"
+    - "&8| <#98819E>⚗ &r/xmystery reload &8» &7Ricarica i file di configurazione."
+    - "&8| <#98819E>⚗ &r/xmystery list &8» &7Mostra la lista dei libri magici."
+    - "&8| <#98819E>⚗ &r/xmystery altar &8» &7Apri l'Altare Arcano."
+    - "&8| <#98819E>⚗ &r/xmystery give &7<p> <id> &8» &7Consegna un libro a un giocatore."
+    - "&8| <#98819E>⚗ &r/xmystery reset &7<p> &8» &7Resetta i dati di un giocatore."
+    - ""
+
+  # ── Success messages ──────────────────────────────────────────
+  reload-success: "<#98819E> ⚗ &fConfigurazione ricaricata con successo."
+  data-reset: "<#98819E> ⚗ &fDati di <gray>{player} &fresettati con successo."
+
+  book-given: "<#98819E> ⚗ &fHai consegnato <gray>{book} &fa <gray>{player}&f."
+  book-received: "<#98819E> ⚗ Hai ricevuto un nuovo libro magico!"
+  book-list: "<#98819E> ⚗ &fLibri disponibili: <gray>{book_list}"
+
+  altar-add: "<#98819E> ⚗ &fMagia inserita: <gray>{book}"
+  altar-remove: "<#98819E> ⚗ &fMagia rimossa: <gray>{book}"
+
+  # ── Error messages ────────────────────────────────────────────
+  player-only: "<red> ✘ &fQuesto comando può essere eseguito solo da un giocatore."
+  no-magic-equipped: "<red> ✘ &fNessuna magia equipaggiata nel Bastone."
+  player-not-found: "<red> ✘ &fGiocatore <gray>{player} &fnon trovato o mai connesso."
+  no-permission: "<red> ✘ &fNon hai il permesso di usare questa magia."
+  unknown-magic: "<red> ✘ &fIl libro <gray>{book} &fnon esiste nella configurazione."
+  not-enough-mana: "<red> ✘ &fNon hai abbastanza mana."
+  on-cooldown: "<red> ✘ &fDevi aspettare <gray>{seconds}s &fprima di riusare questa magia."
+  pvp-disabled: "<red> ✘ &fNon puoi attaccare in questa zona."
+  no-wand: "<red> ✘ &fNon possiedi il Bastone del Mago."
